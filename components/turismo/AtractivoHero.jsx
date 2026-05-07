@@ -28,7 +28,7 @@ export function AtractivoHero({ atractivo }) {
         </Link>
 
         <span className="mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-[var(--color-dorado)] px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[var(--color-guinda-deep)]">
-          {atractivo.tipo}
+          {atractivo.categoria || atractivo.tipo}
         </span>
 
         <h1 className="mt-4 max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-6xl">

@@ -8,11 +8,14 @@ export const revalidate = 86400;
 export const metadata = buildMetadata({
   title: "Turismo",
   description:
-    "Descubre los atractivos turísticos de Arivechi: Kiosco Morisco, Templo de Santa Rosalía, Cerro de las Conchas, Río Sahuaripa, Cerro de los Pilares y la Fiesta de Santa Rosalía.",
+    "Descubre Bacanora, cuna del destilado sonorense: Templo de San Ignacio de Loyola, vinatas tradicionales, Sierra Madre Occidental y la herencia ópata de la región.",
   path: "/turismo",
 });
 
 export default function TurismoPage() {
+  const turismoItems = atractivos.filter((a) => a.tipo === "turismo");
+  const culturaItems = atractivos.filter((a) => a.tipo === "cultura");
+
   return (
     <main className="flex flex-1 flex-col">
       <section
@@ -30,25 +33,59 @@ export default function TurismoPage() {
               Sierra Madre Occidental
             </span>
             <h1 className="mt-4 font-display text-4xl font-bold leading-tight tracking-tight md:text-5xl lg:text-6xl">
-              Descubre Arivechi
+              Descubre Bacanora
             </h1>
             <p className="mt-4 max-w-2xl text-base text-[var(--color-cream)]/90 md:text-lg">
-              Patrimonio histórico, paisajes serranos, áreas naturales protegidas y la
-              tradición ópata en cada rincón. Explora los seis atractivos más
-              destacados del municipio.
+              Cuna del destilado sonorense con denominación de origen, herencia
+              jesuita del siglo XVII, tradición ópata viva y paisajes serranos
+              a 452 msnm.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16">
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {atractivos.map((atractivo) => (
+      <section
+        aria-label="Atractivos turísticos"
+        className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16"
+      >
+        <header className="mb-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-guinda)]">
+            Para visitar
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
+            Atractivos Turísticos
+          </h2>
+        </header>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {turismoItems.map((atractivo) => (
             <li key={atractivo.slug} className="flex">
               <AtractivoCard atractivo={atractivo} />
             </li>
           ))}
         </ul>
+      </section>
+
+      <section
+        aria-label="Cultura y tradiciones"
+        className="border-t border-[var(--color-border)] bg-white"
+      >
+        <div className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 md:py-16">
+          <header className="mb-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-guinda)]">
+              Identidad y patrimonio
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight md:text-3xl">
+              Cultura y Tradiciones
+            </h2>
+          </header>
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {culturaItems.map((atractivo) => (
+              <li key={atractivo.slug} className="flex">
+                <AtractivoCard atractivo={atractivo} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section
@@ -63,7 +100,7 @@ export default function TurismoPage() {
               </span>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--color-guinda)]">
-                  Sabores de Arivechi
+                  Sabores de Bacanora
                 </p>
                 <h2 className="font-display text-xl font-bold text-[var(--color-text)] md:text-2xl">
                   Gastronomía tradicional
@@ -119,7 +156,7 @@ export default function TurismoPage() {
               </div>
             </div>
             <p className="mt-4 text-sm text-[var(--color-text-secondary)]">
-              Las y los artesanos de Arivechi mantienen vivas las técnicas
+              Las y los artesanos de Bacanora mantienen vivas las técnicas
               tradicionales de la sierra:
             </p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">

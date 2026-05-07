@@ -1,8 +1,8 @@
 {
-  "name": "arivechi-portal-v2",
+  "name": "bacanora-v2",
   "version": "2.0.0",
   "private": true,
-  "description": "Portal Institucional del Gobierno Municipal de Arivechi, Sonora — Master multi-municipio.",
+  "description": "Portal Institucional del H. Ayuntamiento de Bacanora, Sonora — Administración 2024-2027.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

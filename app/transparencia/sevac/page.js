@@ -60,8 +60,8 @@ export default function SevacPage() {
               Documentos SEvAC
             </h2>
             <p className="mt-3 max-w-2xl text-sm text-[var(--color-text-secondary)]">
-              Información financiera y presupuestal publicada por el Gobierno
-              Municipal de Arivechi en cumplimiento de la armonización
+              Información financiera y presupuestal publicada por el
+              H. Ayuntamiento de Bacanora en cumplimiento de la armonización
               contable. Los documentos se visualizan directamente en este
               portal.
             </p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Facebook,
   MapPin,
@@ -32,11 +33,28 @@ const transparenciaLinks = [
 ];
 
 export function Footer() {
-  const { identidad, contacto, redes, developer } = municipalConfig;
+  const { identidad, contacto, redes, developer, identificacionVisual } = municipalConfig;
 
   return (
     <footer className="bg-[var(--color-guinda-deep)] text-[var(--color-cream)]">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 pt-10 sm:px-6">
+        <Image
+          src={identificacionVisual.escudoOficial}
+          alt={`Escudo oficial del ${identidad.nombreOficial}`}
+          width={56}
+          height={56}
+          className="h-14 w-14 shrink-0"
+        />
+        <div className="leading-tight">
+          <p className="font-display text-base font-semibold text-white md:text-lg">
+            {identidad.nombreCompleto}
+          </p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-cream)]/70">
+            Administración {identidad.administracion}
+          </p>
+        </div>
+      </div>
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-4">
         <FooterColumn title="Acceso rápido">
           <ul className="space-y-2 text-sm">
             {accesoRapido.map((item) => (
@@ -150,7 +168,7 @@ export function Footer() {
             href={redes.facebook}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Facebook oficial del Gobierno Municipal de Arivechi"
+            aria-label="Facebook oficial del H. Ayuntamiento de Bacanora"
             className="group inline-flex items-center gap-3 rounded-xl bg-white/5 p-3 transition hover:bg-white/10"
           >
             <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--color-guinda)] text-white transition group-hover:bg-[var(--color-dorado)] group-hover:text-[var(--color-guinda-deep)]">
@@ -161,7 +179,7 @@ export function Footer() {
                 Facebook oficial
               </span>
               <span className="block text-sm font-semibold text-white">
-                @ArivechiOficial
+                @bacanoraayuntamiento
               </span>
             </span>
           </Link>

@@ -62,10 +62,17 @@
       "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue)",
       "PowerShell(Start-Process -FilePath 'node' -ArgumentList 'D:\\\\DESKTOP\\\\Arivechi-v2\\\\node_modules\\\\next\\\\dist\\\\bin\\\\next','dev','--port','3000' -WorkingDirectory 'D:\\\\DESKTOP\\\\Arivechi-v2' -RedirectStandardOutput 'D:\\\\tmp\\\\next-dev.log' -RedirectStandardError 'D:\\\\tmp\\\\next-dev.err.log' -PassThru)",
       "PowerShell(Start-Process -FilePath 'node' -ArgumentList 'D:\\\\DESKTOP\\\\Arivechi-v2\\\\node_modules\\\\next\\\\dist\\\\bin\\\\next','dev','--port','3001' -WorkingDirectory 'D:\\\\DESKTOP\\\\Arivechi-v2' -RedirectStandardOutput 'D:\\\\tmp\\\\next-dev.log' -RedirectStandardError 'D:\\\\tmp\\\\next-dev.err.log' -PassThru)",
-      "PowerShell(try { $r = Invoke-WebRequest -Uri 'http://localhost:3001/transparencia/sevac' -UseBasicParsing -TimeoutSec 25; Write-Output \\('Status: ' + $r.StatusCode + ' — OK len=' + $r.Content.Length\\) } catch { Write-Output \\('Error: ' + $_.Exception.Message\\) })"
+      "PowerShell(try { $r = Invoke-WebRequest -Uri 'http://localhost:3001/transparencia/sevac' -UseBasicParsing -TimeoutSec 25; Write-Output \\('Status: ' + $r.StatusCode + ' — OK len=' + $r.Content.Length\\) } catch { Write-Output \\('Error: ' + $_.Exception.Message\\) })",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\images\\\\bacanora\")",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\images\\\\bacanora\\\\oficial\")",
+      "PowerShell(Invoke-WebRequest -Uri \"https://bacanora.transparenciasonora.org/wp-content/uploads/2024/10/LOGO-2024-2027-150x150.png\" -OutFile \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\images\\\\bacanora\\\\oficial\\\\escudo-bacanora-oficial.png\" -UseBasicParsing)",
+      "PowerShell(Invoke-WebRequest -Uri \"https://bacanora.transparenciasonora.org/wp-content/uploads/2024/10/NORA-ALICIA-BIEBRICH-DUARTE-742x1024.jpeg\" -OutFile \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\images\\\\bacanora\\\\oficial\\\\nora-biebrich.jpeg\" -UseBasicParsing)",
+      "PowerShell($ProgressPreference='SilentlyContinue')",
+      "PowerShell(Copy-Item \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\images\\\\bacanora\\\\oficial\\\\escudo-bacanora-oficial.png\" \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\escudo-bacanora-hd.png\" -Force; Copy-Item \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\images\\\\bacanora\\\\oficial\\\\escudo-bacanora-oficial.png\" \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\escudo-64.png\" -Force; Remove-Item \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\\\\escudo-arivechi-hd.png\" -Force -ErrorAction SilentlyContinue; Get-ChildItem \"d:\\\\DESKTOP\\\\Bacanora-v2\\\\public\" -File | Where-Object { $_.Extension -in '.png','.jpg','.jpeg','.svg' } | Format-Table Name, Length -AutoSize)"
     ],
     "additionalDirectories": [
-      "\\tmp"
+      "\\tmp",
+      "D:\\DESKTOP\\Bacanora-project\\assets\\images"
     ]
   }
 }

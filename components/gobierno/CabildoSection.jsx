@@ -7,7 +7,9 @@ import {
   presidente,
   sindica,
   regidores,
-  dif,
+  secretario,
+  tesorero,
+  difMiembros,
 } from "@/lib/cabildo";
 import { PresidenteCard } from "@/components/gobierno/PresidenteCard";
 import { SindicaCard } from "@/components/gobierno/SindicaCard";
@@ -85,7 +87,7 @@ export function CabildoSection() {
               Regidurías
             </h3>
             <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
-              Cinco regidurías propietarias del Cabildo Municipal
+              Tres regidurías de mayoría relativa y dos de representación proporcional
             </p>
           </header>
 
@@ -107,6 +109,36 @@ export function CabildoSection() {
         <DivisorJerarquico />
 
         <section
+          id="secretaria-tesoreria"
+          className="scroll-mt-[144px]"
+        >
+          <header className="mb-10 text-center md:mb-12">
+            <h3 className="font-display text-2xl font-bold tracking-tight text-[var(--color-guinda-deep)] md:text-[28px]">
+              Secretaría y Tesorería
+            </h3>
+            <p className="mt-2 text-sm text-[var(--color-text-secondary)]">
+              Áreas administrativas del Ayuntamiento
+            </p>
+          </header>
+
+          <motion.ul
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-80px" }}
+            variants={containerVariants}
+            className="mx-auto grid max-w-3xl grid-cols-1 gap-8 md:grid-cols-2"
+          >
+            {[secretario, tesorero].filter(Boolean).map((m) => (
+              <motion.li key={m.id} variants={itemVariants} className="flex">
+                <RegidorCard regidor={m} />
+              </motion.li>
+            ))}
+          </motion.ul>
+        </section>
+
+        <DivisorJerarquico />
+
+        <section
           id="dif"
           className="scroll-mt-[144px]"
         >
@@ -119,41 +151,47 @@ export function CabildoSection() {
             </p>
           </header>
 
-          {dif && (
-            <motion.article
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.2 }}
-              className="mx-auto flex max-w-[440px] flex-col items-center gap-5 rounded-xl border-2 border-[var(--color-dorado)] bg-white p-8 text-center shadow-[var(--shadow-card)]"
-            >
-              <div className="relative h-[160px] w-[160px] overflow-hidden rounded-full ring-[3px] ring-[var(--color-guinda)] md:h-[200px] md:w-[200px]">
-                {dif.foto ? (
-                  <Image
-                    src={dif.foto}
-                    alt={`Fotografía de ${dif.nombre}`}
-                    fill
-                    sizes="200px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-guinda-deep)] to-[var(--color-guinda)] text-[var(--color-cream)]">
-                    <UserRound className="h-20 w-20" aria-hidden="true" />
-                  </div>
-                )}
-              </div>
-              <div className="space-y-1">
-                <h4 className="font-display text-2xl font-bold leading-tight tracking-tight text-[var(--color-guinda-deep)]">
-                  {dif.nombre}
-                </h4>
-                <p className="text-[15px] font-semibold text-[var(--color-guinda)]">
-                  {dif.cargo}
-                </p>
-                {dif.bio && (
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                    {dif.bio}
-                  </p>
-                )}
-              </div>
-            </motion.article>
+          {difMiembros.length > 0 && (
+            <ul className="mx-auto grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+              {difMiembros.map((d) => (
+                <li key={d.id} className="flex">
+                  <motion.article
+                    whileHover={{ scale: 1.02 }}
+                    transition={{ duration: 0.2 }}
+                    className="flex w-full flex-col items-center gap-5 rounded-xl border-2 border-[var(--color-dorado)] bg-white p-8 text-center shadow-[var(--shadow-card)]"
+                  >
+                    <div className="relative h-[160px] w-[160px] overflow-hidden rounded-full ring-[3px] ring-[var(--color-guinda)] md:h-[180px] md:w-[180px]">
+                      {d.foto ? (
+                        <Image
+                          src={d.foto}
+                          alt={`Fotografía de ${d.nombre}`}
+                          fill
+                          sizes="180px"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[var(--color-guinda-deep)] to-[var(--color-guinda)] text-[var(--color-cream)]">
+                          <UserRound className="h-20 w-20" aria-hidden="true" />
+                        </div>
+                      )}
+                    </div>
+                    <div className="space-y-1">
+                      <h4 className="font-display text-xl font-bold leading-tight tracking-tight text-[var(--color-guinda-deep)] md:text-2xl">
+                        {d.nombre}
+                      </h4>
+                      <p className="text-[15px] font-semibold text-[var(--color-guinda)]">
+                        {d.cargo}
+                      </p>
+                      {d.bio && (
+                        <p className="mt-3 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+                          {d.bio}
+                        </p>
+                      )}
+                    </div>
+                  </motion.article>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
       </div>

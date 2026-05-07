@@ -84,8 +84,10 @@ export function PrivacyDialog({ trigger }) {
                       nos proporcione, los cuales serán protegidos conforme a
                       lo establecido en la <em>Ley General de Protección de
                       Datos Personales en Posesión de Sujetos Obligados</em>,
-                      la <em>Ley General de Transparencia y Acceso a la
-                      Información Pública</em>, y demás normatividad aplicable.
+                      la <em>Ley de Protección de Datos Personales en Posesión
+                      de Sujetos Obligados del Estado de Sonora</em>, la <em>Ley
+                      General de Transparencia y Acceso a la Información
+                      Pública</em>, y demás normatividad aplicable.
                     </p>
                   </section>
 
@@ -138,8 +140,15 @@ export function PrivacyDialog({ trigger }) {
                       Usted puede ejercer los derechos de Acceso,
                       Rectificación, Cancelación y Oposición sobre el
                       tratamiento de sus datos personales, así como revocar el
-                      consentimiento que para tal fin haya otorgado, ante la
-                      Unidad de Transparencia Municipal o bien a través de la{" "}
+                      consentimiento que para tal fin haya otorgado, dirigiéndose
+                      a la Unidad de Transparencia Municipal al correo{" "}
+                      <a
+                        href={`mailto:${contacto.email}`}
+                        className="underline underline-offset-4"
+                      >
+                        {contacto.email}
+                      </a>{" "}
+                      o bien a través de la{" "}
                       <a
                         href={
                           municipalConfig.enlacesExternos
@@ -175,14 +184,16 @@ export function PrivacyDialog({ trigger }) {
                 </div>
 
                 <div className="flex flex-col-reverse items-stretch gap-3 border-t border-[var(--color-border)] bg-[var(--color-bg)] px-6 py-4 sm:flex-row sm:items-center sm:justify-end">
-                  <button
-                    type="button"
-                    onClick={handleOpenPdf}
-                    className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--color-border)] bg-white px-4 py-2 text-center text-sm font-semibold text-[var(--color-text)] transition hover:border-[var(--color-guinda)] hover:text-[var(--color-guinda)]"
-                  >
-                    <Eye className="h-4 w-4" aria-hidden="true" />
-                    Ver Aviso oficial
-                  </button>
+                  {municipalConfig.enlacesExternos.avisoPrivacidadPdf && (
+                    <button
+                      type="button"
+                      onClick={handleOpenPdf}
+                      className="inline-flex items-center justify-center gap-2 rounded-md border border-[var(--color-border)] bg-white px-4 py-2 text-center text-sm font-semibold text-[var(--color-text)] transition hover:border-[var(--color-guinda)] hover:text-[var(--color-guinda)]"
+                    >
+                      <Eye className="h-4 w-4" aria-hidden="true" />
+                      Ver Aviso oficial
+                    </button>
+                  )}
                   <Dialog.Close asChild>
                     <button
                       type="button"
@@ -199,13 +210,15 @@ export function PrivacyDialog({ trigger }) {
       </AnimatePresence>
     </Dialog.Root>
 
-    <PDFViewer
-      pdfUrl={municipalConfig.enlacesExternos.avisoPrivacidadPdf}
-      title="Aviso de Privacidad"
-      subtitle={`${identidad.nombreOficial}, Sonora`}
-      open={pdfOpen}
-      onOpenChange={setPdfOpen}
-    />
+    {municipalConfig.enlacesExternos.avisoPrivacidadPdf && (
+      <PDFViewer
+        pdfUrl={municipalConfig.enlacesExternos.avisoPrivacidadPdf}
+        title="Aviso de Privacidad"
+        subtitle={`${identidad.nombreOficial}, Sonora`}
+        open={pdfOpen}
+        onOpenChange={setPdfOpen}
+      />
+    )}
     </>
   );
 }

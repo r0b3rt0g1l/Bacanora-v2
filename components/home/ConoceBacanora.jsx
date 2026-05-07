@@ -13,7 +13,7 @@ import {
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { hitos } from "@/lib/hitos";
 
-const HERO_IMAGE = "/images/arivechi/panorama-sierra-madre.jpg";
+const HERO_IMAGE = "/images/bacanora/hero-bacanora.jpg";
 const TEXT_SHADOW = "0 2px 8px rgba(0,0,0,0.7)";
 
 const features = [
@@ -21,25 +21,25 @@ const features = [
     icon: Calendar,
     label: "Fundación",
     value: "1627",
-    detail: "Misión San Javier",
+    detail: "Pueblo de visita jesuita",
   },
   {
     icon: Mountain,
     label: "Altitud",
-    value: "400 - 2,200",
+    value: "452",
     detail: "msnm",
   },
   {
     icon: MapPin,
     label: "Superficie",
-    value: "662.58",
+    value: "1,131",
     detail: "km²",
   },
   {
     icon: Users,
     label: "Población",
-    value: "1,177",
-    detail: "municipio · 635 cabecera",
+    value: "759",
+    detail: "habitantes (Censo 2020)",
   },
 ];
 
@@ -85,10 +85,11 @@ function HeroBlock({ reduce }) {
           id="historia-titulo"
           className="mt-4 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-balance text-white lg:text-7xl"
         >
-          Lugar de las Calaveras
+          Cuna del Destilado Sonorense
         </h2>
         <p className="mt-5 max-w-xl text-base text-white/85 lg:text-lg">
-          Un pueblo con raíces ópatas en la Sierra Madre Occidental.
+          Tradición ópata, herencia jesuita y denominación de origen — un
+          municipio de la Sierra Madre Occidental al este de Sonora.
         </p>
       </motion.div>
     </div>
@@ -174,18 +175,16 @@ function TimelineColumn({ reduce }) {
   );
 }
 
-export function ConoceArivechi() {
+export function ConoceBacanora() {
   const reduce = useReducedMotion();
 
   return (
     <>
-      {/* HISTORIA — sticky scroll storytelling NYT-style con 2 columnas */}
       <section
         id="historia"
-        aria-label="Historia de Arivechi"
+        aria-label="Historia de Bacanora"
         className="relative bg-black"
       >
-        {/* Imagen sticky base — Sierra Madre */}
         <div
           className={
             reduce
@@ -195,7 +194,7 @@ export function ConoceArivechi() {
         >
           <Image
             src={HERO_IMAGE}
-            alt="Panorámica de la Sierra Madre Occidental con nubes flotando entre las montañas"
+            alt="Vista panorámica de Bacanora, Sonora, enclavada en la Sierra Madre Occidental"
             fill
             priority
             sizes="100vw"
@@ -208,20 +207,17 @@ export function ConoceArivechi() {
           />
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[rgba(107,22,41,0.20)]"
+            className="absolute inset-0 bg-[rgba(160,82,45,0.20)]"
           />
         </div>
 
-        {/* Contenido superpuesto al sticky */}
         <div
           className={reduce ? "relative z-10" : "relative z-10 -mt-[100dvh]"}
         >
           <HeroBlock reduce={reduce} />
 
-          {/* Grid 2 columnas: narrativa izq + timeline der */}
           <div className="mx-auto max-w-7xl px-6 pb-20 sm:px-10 lg:px-16 lg:pb-28">
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
-              {/* Columna IZQ: 4 bloques narrativos */}
               <div className="space-y-8 lg:space-y-10">
                 <NarrativeBlock
                   id="historia-origen"
@@ -229,51 +225,55 @@ export function ConoceArivechi() {
                   reduce={reduce}
                   dropCap
                 >
-                  Fundado en 1627 por el misionero jesuita Pedro Méndez bajo el
-                  nombre de San Javier de Arivechi, una misión religiosa
-                  establecida para evangelizar a las tribus ópatas que habitaban
-                  la región.
+                  Bacanora — Vacat noraca, carrizo en la ladera. Enclavada en
+                  la Sierra Madre Occidental al este de Sonora, fue fundada en
+                  1627 por el misionero jesuita Pedro Méndez como pueblo de
+                  visita de la misión de San Javier de Arivechi. Sus raíces
+                  ópatas-jovas perviven en topónimos, gastronomía y
+                  tradiciones que se mantienen vivas generación tras
+                  generación.
                 </NarrativeBlock>
 
                 <NarrativeBlock
-                  id="historia-significado"
-                  eyebrow="Significado"
-                  reduce={reduce}
-                >
-                  Su nombre proviene del idioma ópata Arivetzi, que significa
-                  &ldquo;Lugar de las Calaveras&rdquo; — de las raíces Arive
-                  (calavera) y Tzi (lugar). Hoy alberga 635 habitantes en la
-                  cabecera y 1,177 en todo el municipio.
-                </NarrativeBlock>
-
-                <NarrativeBlock
-                  id="historia-patrimonio"
+                  id="historia-destilado"
                   eyebrow="Patrimonio"
                   reduce={reduce}
                 >
-                  Su plaza monumental ostenta una singular obra arquitectónica:
-                  un kiosco que es réplica del Pabellón Morisco de la colonia
-                  Santa María la Ribera en la Ciudad de México, con vitrales
-                  que retratan paisajes, fauna y flora locales.
+                  Aquí, donde el agave Pacífica encuentra su tierra natal,
+                  nació el bacanora — destilado emblemático de Sonora con
+                  denominación de origen desde el año 2000. Sobreviviente de
+                  70 años de prohibición durante la Ley Seca de Plutarco
+                  Elías Calles, hoy es patrimonio cultural del estado.
                 </NarrativeBlock>
 
                 <NarrativeBlock
-                  id="historia-naturaleza"
-                  eyebrow="Naturaleza"
+                  id="historia-templo"
+                  eyebrow="Arquitectura sacra"
                   reduce={reduce}
                 >
-                  En 2010, la zona del Cerro de las Conchas fue decretada Área
-                  Natural Protegida por su biodiversidad endémica y sus
-                  formaciones geológicas únicas en el noroeste de México.
+                  En el corazón del pueblo se alza el Templo de San Ignacio
+                  de Loyola, joya colonial del siglo XVIII que alberga 22
+                  piezas catalogadas por el INAH — esculturas, vestimentas y
+                  objetos litúrgicos que narran 400 años de historia.
+                </NarrativeBlock>
+
+                <NarrativeBlock
+                  id="historia-municipio"
+                  eyebrow="Autonomía"
+                  reduce={reduce}
+                >
+                  El 27 de octubre de 1932, Bacanora obtiene categoría de
+                  municipio independiente del estado de Sonora. Hoy alberga
+                  759 habitantes (Censo 2020) en una superficie de 1,131 km²
+                  a 452 msnm, con dos comisarías: El Destacamento y El
+                  Encinal.
                 </NarrativeBlock>
               </div>
 
-              {/* Columna DER: timeline 6 hitos */}
               <TimelineColumn reduce={reduce} />
             </div>
           </div>
 
-          {/* Transición Historia → Datos: últimos 120px funden a guinda (T30) */}
           <div
             aria-hidden="true"
             className="pointer-events-none h-32 w-full bg-gradient-to-b from-transparent to-[var(--color-guinda)]"
@@ -281,7 +281,6 @@ export function ConoceArivechi() {
         </div>
       </section>
 
-      {/* DATOS DEL MUNICIPIO — sección guinda preservada de T22 */}
       <section
         aria-label="Datos del municipio"
         className="bg-[var(--color-guinda)]"
@@ -296,7 +295,7 @@ export function ConoceArivechi() {
               Datos del municipio
             </p>
             <h3 className="mt-3 font-display text-2xl font-bold tracking-tight text-white md:text-3xl">
-              Arivechi en cifras
+              Bacanora en cifras
             </h3>
           </header>
 
@@ -354,4 +353,4 @@ export function ConoceArivechi() {
   );
 }
 
-export default ConoceArivechi;
+export default ConoceBacanora;

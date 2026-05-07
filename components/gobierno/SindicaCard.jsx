@@ -34,7 +34,7 @@ export function SindicaCard({ sindica }) {
           {sindica.nombre}
         </h3>
         <p className="text-[15px] font-semibold text-[var(--color-guinda)]">
-          Síndica Municipal Propietaria
+          {sindica.cargo || "Sindicatura Municipal"}
         </p>
       </div>
     </motion.article>

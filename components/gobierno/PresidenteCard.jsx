@@ -12,7 +12,7 @@ export function PresidenteCard({ presidente }) {
     <motion.article
       whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="relative isolate mx-auto max-w-[480px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B1629] to-[#4A0E1C] p-8 text-white shadow-[0_20px_60px_-15px_rgba(74,14,28,0.55)] md:p-12"
+      className="relative isolate mx-auto max-w-[480px] overflow-hidden rounded-2xl bg-gradient-to-br from-[#A0522D] to-[#704025] p-8 text-white shadow-[0_20px_60px_-15px_rgba(112,64,37,0.55)] md:p-12"
     >
       <div
         aria-hidden="true"
@@ -39,7 +39,7 @@ export function PresidenteCard({ presidente }) {
         <div className="space-y-2">
           <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-dorado)]/30 bg-[var(--color-dorado)]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--color-dorado)]">
             <Award className="h-3.5 w-3.5" aria-hidden="true" />
-            Presidente Municipal
+            Presidencia Municipal
           </span>
           <h3 className="font-display text-2xl font-bold leading-tight tracking-tight text-white md:text-[32px]">
             {presidente.nombre}

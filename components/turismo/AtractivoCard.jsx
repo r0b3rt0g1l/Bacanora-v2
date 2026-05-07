@@ -30,7 +30,7 @@ export function AtractivoCard({ atractivo, featured = false }) {
           className="absolute inset-0 bg-gradient-to-t from-[var(--color-guinda-deep)]/60 via-transparent to-transparent opacity-80"
         />
         <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white backdrop-blur-sm">
-          {atractivo.tipo}
+          {atractivo.categoria || atractivo.tipo}
         </span>
       </div>
 

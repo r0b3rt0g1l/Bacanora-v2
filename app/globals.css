@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-guinda: #6B1629;
-  --color-guinda-deep: #4A0E1C;
-  --color-guinda-soft: #8A2A3D;
+  --color-guinda: #A0522D;
+  --color-guinda-deep: #704025;
+  --color-guinda-soft: #B86E47;
   --color-dorado: #D4A017;
   --color-dorado-soft: #E8B93A;
   --color-text: #1A1A1A;
@@ -19,9 +19,9 @@
   --font-mono: var(--font-mono);
   --font-serif: var(--font-lora);
 
-  --shadow-nav: 0 4px 12px rgba(74, 14, 28, 0.08);
+  --shadow-nav: 0 4px 12px rgba(112, 64, 37, 0.08);
   --shadow-card: 0 2px 8px rgba(26, 26, 26, 0.06);
-  --shadow-card-hover: 0 8px 24px rgba(107, 22, 41, 0.12);
+  --shadow-card-hover: 0 8px 24px rgba(160, 82, 45, 0.12);
 }
 
 @layer base {

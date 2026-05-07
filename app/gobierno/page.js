@@ -10,7 +10,7 @@ export const revalidate = 3600;
 export const metadata = buildMetadata({
   title: "Gobierno",
   description:
-    "Conoce la estructura del Gobierno Municipal de Arivechi: cabildo completo, organigrama institucional y plan municipal de desarrollo.",
+    "Conoce la estructura del H. Ayuntamiento de Bacanora: cabildo completo, organigrama institucional y plan municipal de desarrollo.",
   path: "/gobierno",
 });
 
@@ -33,7 +33,7 @@ const accesos = [
     href: "/gobierno/plan-municipal",
     titulo: "Plan Municipal de Desarrollo",
     descripcion:
-      "Ejes rectores, programas y compromisos del Gobierno Municipal de Arivechi para el periodo 2024-2027.",
+      "Ejes rectores, programas y compromisos del H. Ayuntamiento de Bacanora para el periodo 2024-2027.",
     icon: FileText,
   },
 ];
@@ -50,8 +50,8 @@ export default function GobiernoPage() {
             Gobierno Municipal
           </h1>
           <p className="mt-4 max-w-3xl text-base text-[var(--color-text-secondary)] md:text-lg">
-            Conoce la estructura institucional del Gobierno Municipal de
-            Arivechi: el Cabildo, sus Direcciones, Organismos Descentralizados
+            Conoce la estructura institucional del H. Ayuntamiento de
+            Bacanora: el Cabildo, sus Direcciones, Organismos Descentralizados
             y el Plan Municipal de Desarrollo.
           </p>
         </div>

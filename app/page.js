@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { getNoticiasRecientes } from "@/lib/noticias";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { AccionesRecientes } from "@/components/home/AccionesRecientes";
-import { ConoceArivechi } from "@/components/home/ConoceArivechi";
+import { ConoceBacanora } from "@/components/home/ConoceBacanora";
 
 export const revalidate = 60;
 
@@ -18,7 +18,7 @@ export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
       <HeroCarousel />
-      <ConoceArivechi />
+      <ConoceBacanora />
       <AccionesRecientes noticias={noticiasRecientes} />
     </main>
   );

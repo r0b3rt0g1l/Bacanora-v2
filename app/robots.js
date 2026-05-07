@@ -1,4 +1,4 @@
-const SITE_URL = "https://arivechi-v2.vercel.app";
+const SITE_URL = "https://bacanora-v2.vercel.app";
 
 export default function robots() {
   return {

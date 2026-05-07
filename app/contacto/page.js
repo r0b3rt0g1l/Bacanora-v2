@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata = buildMetadata({
   title: "Contacto",
   description:
-    "Contacta al Gobierno Municipal de Arivechi. Datos de contacto del Palacio Municipal, formulario de mensajes y ubicación geográfica.",
+    "Contacta al H. Ayuntamiento de Bacanora. Datos de contacto de la Presidencia Municipal, formulario de mensajes y ubicación geográfica.",
   path: "/contacto",
 });
 
@@ -31,7 +31,7 @@ export default function ContactoPage() {
           </h1>
           <p className="mt-4 max-w-3xl text-base text-[var(--color-text-secondary)] md:text-lg">
             Escríbenos para consultas, sugerencias o para realizar trámites con
-            el Gobierno Municipal de Arivechi. Atenderemos tu solicitud en el
+            el H. Ayuntamiento de Bacanora. Atenderemos tu solicitud en el
             menor tiempo posible.
           </p>
         </div>
@@ -61,13 +61,13 @@ export default function ContactoPage() {
             Cómo llegar
           </p>
           <h2 className="mt-1 font-display text-2xl font-bold tracking-tight md:text-3xl">
-            Ubicación del Palacio Municipal
+            Ubicación de la Presidencia Municipal
           </h2>
         </header>
         <MapaEmbed
           lat={datos.coordenadas.lat}
           lon={datos.coordenadas.lon}
-          label="Palacio Municipal · Plaza Principal s/n, Centro, Arivechi"
+          label="Presidencia Municipal · Frente a Plaza Pública s/n, Centro, Bacanora"
           zoom={15}
         />
       </section>

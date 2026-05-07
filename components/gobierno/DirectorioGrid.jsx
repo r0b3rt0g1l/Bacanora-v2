@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { UserRound } from "lucide-react";
 import { PersonDetailModal } from "@/components/gobierno/PersonDetailModal";
 
 const TIPO_LABEL = {
   presidente: "Presidencia Municipal",
   sindica: "Sindicatura Municipal",
   regidor: "Regiduría",
+  secretario: "Secretaría",
+  tesorero: "Tesorería",
   dif: "DIF Municipal",
 };
 
@@ -21,7 +24,7 @@ function getInitials(nombre) {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function CardAvatar({ src, nombre }) {
+function CardAvatar({ src, nombre, placeholder }) {
   if (src) {
     return (
       <div className="relative h-24 w-24 overflow-hidden rounded-full ring-4 ring-white shadow-[var(--shadow-card)]">
@@ -32,6 +35,16 @@ function CardAvatar({ src, nombre }) {
           sizes="96px"
           className="object-cover"
         />
+      </div>
+    );
+  }
+  if (placeholder) {
+    return (
+      <div
+        aria-hidden="true"
+        className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[var(--color-guinda-deep)]/80 to-[var(--color-guinda)]/60 ring-4 ring-white shadow-[var(--shadow-card)]"
+      >
+        <UserRound className="h-12 w-12 text-[var(--color-cream)]/80" />
       </div>
     );
   }
@@ -69,7 +82,7 @@ export function DirectorioGrid({ people = [] }) {
                 aria-label={`Ver detalles de ${person.nombre}`}
                 className="group flex h-full w-full flex-col items-center rounded-2xl border border-[var(--color-border)] bg-white p-6 text-center shadow-[var(--shadow-card)] transition duration-300 hover:-translate-y-1 hover:border-[var(--color-guinda)]/20 hover:shadow-[var(--shadow-card-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-dorado)] focus-visible:ring-offset-2"
               >
-                <CardAvatar src={person.foto} nombre={person.nombre} />
+                <CardAvatar src={person.foto} nombre={person.nombre} placeholder={person.placeholder} />
                 <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-[var(--color-guinda)]">
                   {tipoLabel}
                 </p>
